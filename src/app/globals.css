@@ -1636,3 +1636,168 @@ input:checked + .switch-slider:before {
   font-size: 1.1rem;
 }
 
+/* ==========================================================================
+   Actividad 9 - Cuadro Sinóptico & Conclusión Styles
+   ========================================================================== */
+
+.synoptic-container {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  padding: 2rem 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-premium);
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.synoptic-node {
+  background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-secondary));
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-smooth);
+}
+
+.synoptic-node:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--brand-color);
+}
+
+.main-node {
+  width: 240px;
+  min-width: 200px;
+  background: linear-gradient(135deg, var(--brand-color), var(--brand-light));
+  color: white;
+  border: none;
+  text-align: center;
+  padding: 1.5rem 1rem;
+}
+
+.main-node h3 {
+  color: white;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.synoptic-bracket-main {
+  font-size: 12rem;
+  font-weight: 200;
+  color: var(--brand-color);
+  line-height: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  padding: 0 0.5rem;
+  font-family: serif;
+}
+
+.synoptic-branch {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  flex: 1;
+  min-width: 500px;
+}
+
+.synoptic-subnode-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+}
+
+.subnode {
+  width: 180px;
+  min-width: 160px;
+  border-left: 4px solid var(--brand-color);
+  padding: 0.8rem;
+  background: var(--bg-tertiary);
+}
+
+.subnode h4 {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.synoptic-bracket-sub {
+  font-size: 6rem;
+  font-weight: 200;
+  color: var(--brand-accent);
+  line-height: 0.8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  font-family: serif;
+}
+
+.synoptic-details {
+  flex: 1;
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  border: 1px dashed var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.02);
+}
+
+.synoptic-details p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.synoptic-details strong {
+  color: var(--text-primary);
+}
+
+.conclusion-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  line-height: 1.8;
+}
+
+.conclusion-paragraph {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  text-align: justify;
+}
+
+.conclusion-highlight-box {
+  background: rgba(140, 30, 34, 0.02);
+  border-left: 4px solid var(--brand-color);
+  padding: 1.25rem 1.5rem;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  margin: 0.75rem 0;
+}
+
+.conclusion-highlight-box p {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.conclusion-subtitle {
+  font-size: 1.1rem;
+  color: var(--brand-color);
+  font-weight: 700;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.4rem;
+}
+
+

@@ -27,9 +27,8 @@ export default function Home() {
 
   const [sectionOrderAct9, setSectionOrderAct9] = useState([
     "portada",
-    "budgeting_intro",
-    "ejercicio_evaluacion",
-    "ejercicio_sensibilidad",
+    "cuadro_sinoptico",
+    "conclusion_riesgos",
     "referencias"
   ]);
 
@@ -39,9 +38,8 @@ export default function Home() {
     wacc_intro: { title: "Costo de Capital (WACC)", badge: "Teoría", problem: "El Costo Promedio Ponderado de Capital (WACC/CPPC) es la tasa de descuento utilizada para evaluar proyectos de inversión bajo una estructura mixta de financiamiento.", theme: "red", visible: true },
     ejercicio_capm: { title: "Ejercicio 1: Modelo CAPM", badge: "CAPM", problem: "Calcula el costo del capital contable (Ke) para una empresa utilizando el modelo CAPM con una tasa libre de riesgo (Rf) del 5%, un Beta (β) de 1.25, y un rendimiento esperado del mercado (Rm) del 12%.", theme: "red", visible: true },
     ejercicio_wacc: { title: "Ejercicio 2: Cálculo del WACC", badge: "WACC", problem: "Determina el WACC para un proyecto financiado con 60% de Capital Propio y 40% de Deuda. El costo de oportunidad del capital (Ke) es el calculado en el CAPM, el costo de la deuda (Kd) es del 8% antes de impuestos, y la tasa impositiva (T) es del 30%.", theme: "red", visible: true },
-    budgeting_intro: { title: "Presupuesto de Capital", badge: "Teoría", problem: "Análisis y viabilidad de proyectos utilizando indicadores clave de rendimiento como VPN, TIR, Período de Recuperación y Relación Beneficio/Costo.", theme: "red", visible: true },
-    ejercicio_evaluacion: { title: "Ejercicio 1: Evaluación de Inversión", badge: "VPN / TIR", problem: "Un proyecto requiere una inversión inicial de $800,000 y se proyecta que generará flujos de efectivo netos de $250,000 anuales durante 5 años. Si la tasa de descuento (WACC) es del 10%, calcula el VPN y la TIR del proyecto y dictamina si es viable.", theme: "red", visible: true },
-    ejercicio_sensibilidad: { title: "Ejercicio 2: Análisis de Sensibilidad", badge: "Sensibilidad", problem: "Analiza el impacto en el VPN si los flujos netos anuales disminuyen en un 15% debido a condiciones del mercado.", theme: "red", visible: true },
+    cuadro_sinoptico: { title: "Cuadro Sinóptico de Riesgo", badge: "Desarrollo", problem: "Cuadro sinóptico sobre análisis y administración de riesgos en proyectos de inversión, abarcando conceptos clave, variables, análisis de sensibilidad y de escenarios.", theme: "red", visible: true },
+    conclusion_riesgos: { title: "Conclusión", badge: "Evaluación", problem: "Justificación analítica sobre por qué es fundamental para inversionistas y compañías evaluar los riesgos antes de emprender un proyecto.", theme: "red", visible: true },
     referencias: { title: "Referencias Bibliográficas", badge: "APA", theme: "red", visible: true }
   });
 
@@ -523,195 +521,112 @@ export default function Home() {
         {/* ACTIVIDAD 9 SECTIONS */}
         {currentActivity === "actividad9" && (
           <>
-            {activeSection === "budgeting_intro" && (
+            {activeSection === "cuadro_sinoptico" && (
               <section className="section-card">
                 <div className="section-header">
-                  <span className="section-badge">{sectionsConfig.budgeting_intro.badge}</span>
-                  <h2>{sectionsConfig.budgeting_intro.title}</h2>
+                  <span className="section-badge">{sectionsConfig.cuadro_sinoptico.badge}</span>
+                  <h2>{sectionsConfig.cuadro_sinoptico.title}</h2>
                 </div>
                 <div className="problem-statement">
-                  <p>{sectionsConfig.budgeting_intro.problem}</p>
+                  <p>{sectionsConfig.cuadro_sinoptico.problem}</p>
                 </div>
+
+                <div className="synoptic-container">
+                  {/* Idea General */}
+                  <div className="synoptic-node main-node">
+                    <h3>Análisis y Administración de Riesgos en Proyectos de Inversión</h3>
+                  </div>
+
+                  <div className="synoptic-bracket-main">{"{"}</div>
+
+                  {/* Ideas Principales / Subtemas */}
+                  <div className="synoptic-branch">
+                    {/* Definición del Riesgo */}
+                    <div className="synoptic-subnode-wrapper">
+                      <div className="synoptic-node subnode">
+                        <h4>Definición del Riesgo</h4>
+                      </div>
+                      <div className="synoptic-bracket-sub">{"{"}</div>
+                      <div className="synoptic-details">
+                        <p><strong>Concepto:</strong> Variabilidad en los rendimientos y flujos de efectivo netos futuros. Posibilidad de que los resultados reales difieran de los proyectados y el VPN sea menor que cero (TIR &lt; Costo de Capital), resultando en pérdida financiera.</p>
+                        <p><strong>Variables de Riesgo:</strong>
+                          <br />• <em>Ingresos:</em> Incertidumbre en la demanda, cambios de precio y competencia.
+                          <br />• <em>Costos:</em> Alzas de materias primas, tasas de inflación y fluctuaciones de tipo de cambio.
+                          <br />• <em>Impuestos/Otros:</em> Variaciones regulatorias, cambios impositivos y tasas de interés.
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Método de Análisis de Sensibilidad */}
+                    <div className="synoptic-subnode-wrapper">
+                      <div className="synoptic-node subnode">
+                        <h4>Análisis de Sensibilidad</h4>
+                      </div>
+                      <div className="synoptic-bracket-sub">{"{"}</div>
+                      <div className="synoptic-details">
+                        <p><strong>Concepto:</strong> Técnica de evaluación unidimensional (univariada) que mide el impacto sobre la rentabilidad (VPN o TIR) al variar una única variable crítica a la vez, manteniendo las demás constantes (ceteris paribus).</p>
+                        <p><strong>Características y Uso:</strong> Identifica cuáles variables tienen el mayor efecto sobre el éxito del proyecto (variables críticas). Permite responder a preguntas como: ¿Qué pasa con el VPN si las ventas bajan un 10%? Utiliza el recurso "Buscar Objetivo" de Excel.</p>
+                      </div>
+                    </div>
+
+                    {/* Método de Análisis de Escenarios */}
+                    <div className="synoptic-subnode-wrapper">
+                      <div className="synoptic-node subnode">
+                        <h4>Análisis de Escenarios</h4>
+                      </div>
+                      <div className="synoptic-bracket-sub">{"{"}</div>
+                      <div className="synoptic-details">
+                        <p><strong>Concepto:</strong> Técnica de evaluación multidimensional (multivariada) que analiza el impacto en el rendimiento al modificar de forma simultánea múltiples variables relacionadas, describiendo situaciones futuras coherentes.</p>
+                        <p><strong>Características y Uso:</strong> Evalúa el desempeño bajo tres estados de la economía:
+                          <br />• <em>Optimista:</em> Condiciones muy favorables (altas ventas, menores costos).
+                          <br />• <em>Regular/Base:</em> Escenario más probable o esperado.
+                          <br />• <em>Pesimista:</em> Condiciones desfavorables (alta inflación, baja demanda).
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {activeSection === "conclusion_riesgos" && (
+              <section className="section-card">
+                <div className="section-header">
+                  <span className="section-badge">{sectionsConfig.conclusion_riesgos.badge}</span>
+                  <h2>{sectionsConfig.conclusion_riesgos.title}</h2>
+                </div>
+                
                 <div className="card-content">
-                  <div className="info-box-premium">
-                    <h3>Indicadores Clave de Decisión</h3>
-                    <table className="info-table" style={{ width: "100%", marginTop: "1rem" }}>
-                      <thead>
-                        <tr>
-                          <th>Indicador</th>
-                          <th>Regla de Aceptación</th>
-                          <th>Significado</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr>
-                          <td><strong>Valor Presente Neto (VPN)</strong></td>
-                          <td>VPN &gt; 0</td>
-                          <td>El proyecto genera valor por encima de la tasa de corte.</td>
-                        </tr>
-                        <tr>
-                          <td><strong>Tasa Interna de Retorno (TIR)</strong></td>
-                          <td>TIR &gt; WACC</td>
-                          <td>La rentabilidad porcentual del proyecto supera el costo de fondeo.</td>
-                        </tr>
-                        <tr>
-                          <td><strong>Payback (Recuperación)</strong></td>
-                          <td>Menor al límite de la empresa</td>
-                          <td>Tiempo requerido para recobrar el capital invertido.</td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </section>
-            )}
-
-            {activeSection === "ejercicio_evaluacion" && (
-              <section className="section-card">
-                <div className="section-header">
-                  <span className="section-badge">{sectionsConfig.ejercicio_evaluacion.badge}</span>
-                  <h2>{sectionsConfig.ejercicio_evaluacion.title}</h2>
-                </div>
-                <div className="problem-statement">
-                  <p>{sectionsConfig.ejercicio_evaluacion.problem}</p>
-                </div>
-
-                <div className="calculator-container">
-                  <div className="inputs-panel">
-                    <h3>Flujos de Efectivo</h3>
-                    <div className="input-group-row">
-                      <label>Inversión Inicial (Año 0):</label>
-                      <input type="number" value={inversionInicial} onChange={(e) => setInversionInicial(parseFloat(e.target.value) || 0)} className="calc-input" />
-                    </div>
-                    <div className="input-group-row">
-                      <label>Flujo Neto Año 1:</label>
-                      <input type="number" value={f1} onChange={(e) => setF1(parseFloat(e.target.value) || 0)} className="calc-input" />
-                    </div>
-                    <div className="input-group-row">
-                      <label>Flujo Neto Año 2:</label>
-                      <input type="number" value={f2} onChange={(e) => setF2(parseFloat(e.target.value) || 0)} className="calc-input" />
-                    </div>
-                    <div className="input-group-row">
-                      <label>Flujo Neto Año 3:</label>
-                      <input type="number" value={f3} onChange={(e) => setF3(parseFloat(e.target.value) || 0)} className="calc-input" />
-                    </div>
-                    <div className="input-group-row">
-                      <label>Flujo Neto Año 4:</label>
-                      <input type="number" value={f4} onChange={(e) => setF4(parseFloat(e.target.value) || 0)} className="calc-input" />
-                    </div>
-                    <div className="input-group-row">
-                      <label>Flujo Neto Año 5:</label>
-                      <input type="number" value={f5} onChange={(e) => setF5(parseFloat(e.target.value) || 0)} className="calc-input" />
-                    </div>
-                    <div className="input-group-row" style={{ marginTop: "1rem", borderTop: "1px solid var(--border-color)", paddingTop: "1rem" }}>
-                      <label>Tasa de Costo (WACC %):</label>
-                      <input type="number" step="0.5" value={budgetWacc} onChange={(e) => setBudgetWacc(parseFloat(e.target.value) || 0)} className="calc-input font-bold" />
-                    </div>
-                  </div>
-
-                  <div className="results-panel">
-                    <h3>Estadísticas de Evaluación</h3>
-                    <div className="result-metric">
-                      <span className="metric-label">Valor Presente Neto (VPN)</span>
-                      <span className={`metric-value ${vpnProject >= 0 ? "text-success" : "text-danger"}`}>
-                        ${vpnProject.toLocaleString("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                      </span>
-                    </div>
-                    <div className="result-metric">
-                      <span className="metric-label">Tasa Interna de Retorno (TIR)</span>
-                      <span className="metric-value font-brand">{tirProjectPercent}%</span>
-                    </div>
-                    <div className="result-metric">
-                      <span className="metric-label">Período de Recuperación (Payback)</span>
-                      <span className="metric-value">{paybackPeriod}</span>
-                    </div>
-                    <div className="decision-badge" style={{ backgroundColor: vpnProject >= 0 ? "rgba(16, 185, 129, 0.1)" : "rgba(239, 68, 68, 0.1)", color: vpnProject >= 0 ? "#10b981" : "#ef4444", padding: "12px", borderRadius: "8px", textAlign: "center", fontWeight: "bold", marginTop: "1rem" }}>
-                      Dictamen: {vpnProject >= 0 ? "✅ PROYECTO VIABLE" : "❌ RECHAZAR PROYECTO"}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="procedure-container" style={{ marginTop: "1.5rem" }}>
-                  <button className="procedure-toggle" onClick={() => toggleSteps("ejercicio_evaluacion")}>
-                    {expandedSteps.ejercicio_evaluacion ? "▼ Ocultar Procedimiento Matemático" : "► Mostrar Procedimiento Matemático"}
-                  </button>
-                  {expandedSteps.ejercicio_evaluacion && (
-                    <div className="procedure-steps">
-                      <ol>
-                        <li>Fórmula del VPN: <code>VPN = -I₀ + Σ (Fn / (1 + r)ⁿ)</code></li>
-                        <li>Sustituyendo flujos descontados a tasa {budgetWacc}%:
-                          <ul style={{ paddingLeft: "1.5rem", marginTop: "0.5rem" }}>
-                            <li>Año 1: <code>{f1} / (1.10)¹ = {(f1 / 1.1).toFixed(2)}</code></li>
-                            <li>Año 2: <code>{f2} / (1.10)² = {(f2 / 1.21).toFixed(2)}</code></li>
-                            <li>Año 3: <code>{f3} / (1.10)³ = {(f3 / 1.331).toFixed(2)}</code></li>
-                            <li>Año 4: <code>{f4} / (1.10)⁴ = {(f4 / 1.4641).toFixed(2)}</code></li>
-                            <li>Año 5: <code>{f5} / (1.10)⁵ = {(f5 / 1.61051).toFixed(2)}</code></li>
-                          </ul>
-                        </li>
-                        <li>Suma de flujos traídos a valor presente: <code>{(vpnProject + inversionInicial).toFixed(2)}</code></li>
-                        <li>Cálculo final: <code>VPN = -{inversionInicial} + {(vpnProject + inversionInicial).toFixed(2)} = {vpnProject.toFixed(2)}</code></li>
-                      </ol>
-                    </div>
-                  )}
-                </div>
-              </section>
-            )}
-
-            {activeSection === "ejercicio_sensibilidad" && (
-              <section className="section-card">
-                <div className="section-header">
-                  <span className="section-badge">{sectionsConfig.ejercicio_sensibilidad.badge}</span>
-                  <h2>{sectionsConfig.ejercicio_sensibilidad.title}</h2>
-                </div>
-                <div className="problem-statement">
-                  <p>{sectionsConfig.ejercicio_sensibilidad.problem}</p>
-                </div>
-
-                <div className="calculator-container">
-                  <div className="inputs-panel">
-                    <h3>Escenario Estresado (-15%)</h3>
-                    <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", marginBottom: "1rem" }}>
-                      Los flujos de entrada del año 1 al 5 son disminuidos en un 15% para simular condiciones desfavorables en la demanda o precios.
+                  <div className="conclusion-container">
+                    <p className="conclusion-paragraph">
+                      La toma de decisiones de inversión constituye una de las acciones más delicadas y de mayor impacto dentro de una organización, ya que compromete grandes sumas de capital e influye de forma definitiva en el éxito o fracaso de la entidad a largo plazo. En este contexto, la evaluación del riesgo no es un paso opcional, sino una herramienta analítica indispensable por las siguientes razones:
                     </p>
-                    <table className="info-table" style={{ width: "100%" }}>
-                      <thead>
-                        <tr>
-                          <th>Año</th>
-                          <th>Original</th>
-                          <th>Estresado (-15%)</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr><td>1</td><td>${f1.toLocaleString()}</td><td>${(f1 * 0.85).toLocaleString()}</td></tr>
-                        <tr><td>2</td><td>${f2.toLocaleString()}</td><td>${(f2 * 0.85).toLocaleString()}</td></tr>
-                        <tr><td>3</td><td>${f3.toLocaleString()}</td><td>${(f3 * 0.85).toLocaleString()}</td></tr>
-                        <tr><td>4</td><td>${f4.toLocaleString()}</td><td>${(f4 * 0.85).toLocaleString()}</td></tr>
-                        <tr><td>5</td><td>${f5.toLocaleString()}</td><td>${(f5 * 0.85).toLocaleString()}</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
 
-                  <div className="results-panel">
-                    <h3>Comparación de Escenarios</h3>
-                    <div className="result-metric">
-                      <span className="metric-label">VPN Escenario Base</span>
-                      <span className="metric-value font-brand" style={{ fontSize: "1.4rem" }}>
-                        ${vpnProject.toLocaleString("es-MX", { maximumFractionDigits: 2 })}
-                      </span>
+                    <h3 className="conclusion-subtitle">1. Cuantificación de la Incertidumbre</h3>
+                    <p className="conclusion-paragraph">
+                      Todo proyecto se formula bajo supuestos, proyecciones e hipótesis futuras de ingresos, costos y tasas de interés. Dado que el futuro es incierto, la evaluación de riesgos permite a los inversionistas medir y modelar matemáticamente la probabilidad de que las variables críticas se desvíen de lo esperado. Sin esta cuantificación, se tomarían decisiones basadas en simples conjeturas o corazonadas.
+                    </p>
+
+                    <div className="conclusion-highlight-box">
+                      <p>
+                        "Como señala la literatura, no existen magos con bolas de cristal para adivinar el futuro. Por ello, los indicadores financieros como el VPN y la TIR no representan un valor exacto e inamovible, sino un escenario central en medio de un abanico de posibilidades."
+                      </p>
                     </div>
-                    <div className="result-metric">
-                      <span className="metric-label">VPN Escenario Estresado</span>
-                      <span className={`metric-value ${vpnSens >= 0 ? "text-success" : "text-danger"}`} style={{ fontSize: "1.8rem" }}>
-                        ${vpnSens.toLocaleString("es-MX", { maximumFractionDigits: 2 })}
-                      </span>
-                    </div>
-                    <div className="result-metric">
-                      <span className="metric-label">TIR Escenario Estresado</span>
-                      <span className="metric-value font-brand">{tirSensPercent}%</span>
-                    </div>
-                    <div className="decision-badge" style={{ backgroundColor: vpnSens >= 0 ? "rgba(16, 185, 129, 0.1)" : "rgba(239, 68, 68, 0.1)", color: vpnSens >= 0 ? "#10b981" : "#ef4444", padding: "12px", borderRadius: "8px", textAlign: "center", fontWeight: "bold", marginTop: "1rem" }}>
-                      Dictamen Sensibilidad: {vpnSens >= 0 ? "✅ PROYECTO RESISTENTE" : "⚠️ RIESGOSO BAJO ESTRES"}
-                    </div>
+
+                    <h3 className="conclusion-subtitle">2. Asignación Eficiente del Capital</h3>
+                    <p className="conclusion-paragraph">
+                      Los recursos financieros son escasos. Al evaluar los riesgos de los proyectos mediante análisis de sensibilidad y escenarios, los inversionistas pueden descartar proyectos que parezcan rentables en el escenario base pero que resulten sumamente riesgosos (con alta probabilidad de VPN negativo o TIR menor que el costo de oportunidad del capital) ante una pequeña baja en las ventas o incremento en los insumos.
+                    </p>
+
+                    <h3 className="conclusion-subtitle">3. Viabilidad de Liquidez y Capacidad de Pago</h3>
+                    <p className="conclusion-paragraph">
+                      Un proyecto puede ser rentable contablemente pero inviable por falta de liquidez. La administración de riesgos integra el análisis del flujo de caja con presupuestos de efectivo corrientes. Esto asegura que la empresa cuente con la disponibilidad de efectivo necesaria para cumplir con los compromisos operativos corrientes y, especialmente, con el servicio de la deuda (intereses y capital) cuando el proyecto requiera financiamiento bancario.
+                    </p>
+
+                    <h3 className="conclusion-subtitle">4. Flexibilidad y Estrategia de Mitigación</h3>
+                    <p className="conclusion-paragraph">
+                      El análisis preventivo del riesgo le otorga a la gerencia un marco para la toma de decisiones dinámicas. Al conocer de antemano el punto de ruptura del proyecto (punto muerto de variables como precio o volumen de ventas), la empresa puede formular planes de contingencia estratégicos, tales como la diversificación de proveedores para aminorar costos o la opción de posponer, reducir, o incluso abandonar un proyecto antes de comprometer recursos adicionales en escenarios adversos.
+                    </p>
                   </div>
                 </div>
               </section>
@@ -729,13 +644,13 @@ export default function Home() {
             <div className="card-content">
               <div className="apa-reference-list">
                 <p className="apa-reference-item">
-                  Ross, S. A., Westerfield, R. W., &amp; Jordan, B. D. (2018). <em>Fundamentos de finanzas corporativas</em> (11a ed.). McGraw-Hill.
+                  Meza Orozco, J. de J. (2013). <em>Evaluación financiera de proyectos: 10 casos prácticos resueltos en Excel</em> (3ra ed.). Ecoe Ediciones.
+                </p>
+                <p className="apa-reference-item">
+                  UVM. (2026). <em>Análisis del riesgo en la evaluación de proyectos de inversión</em>. Material de estudio y lectura complementaria de la Unidad.
                 </p>
                 <p className="apa-reference-item">
                   Gitman, L. J., &amp; Zutter, C. J. (2016). <em>Principios de administración financiera</em> (14a ed.). Pearson Educación.
-                </p>
-                <p className="apa-reference-item">
-                  Brealey, R. A., Myers, S. C., &amp; Allen, F. (2015). <em>Principios de finanzas corporativas</em> (11a ed.). McGraw-Hill.
                 </p>
               </div>
             </div>
